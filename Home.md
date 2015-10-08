@@ -1,19 +1,24 @@
 Welcome to the Handle-x-callback-url wiki!
 
-# createTask
+# saveTask
 
-    handle://x-callback-url/createTask?title=hello%20world
+    handle://x-callback-url/saveTask?title=hello%20world
 
 **Parameters**
 
+* **id**: String  
+    If this exists, it will attempt to update the task with this id. Otherwise, it will create a new task.
 * **title**: *String* (required)  
     The title of the to-do.
-* TODO **reminder**: <"Today", "Tomorrow", "This Weekend", "Next Week", *DateTime*, *String*>  
+* **reminder**: <"Today", "Tomorrow", "This Weekend", "Next Week", "Next Weekend", *DateTime*, *String*>  
     If this is a string, it will look for locations with the specified name.
-* TODO **delegateTo**: *String*  
-    Email address of user to delegate to.
-* TODO **dueDate**: *DateTime*  
+* **dueDate**: *DateTime*  
     The due date of the to-do.
+* **project**: *String?*  
+    The name of the project to assign the task to.
+* **delegateTo**: *String*  
+    Email address of user to delegate to.
+* **notes**: *String?*
 
 **Result**
 
@@ -43,3 +48,5 @@ Welcome to the Handle-x-callback-url wiki!
         * **reminderLocation**: *String?*
         * **dueDate**: *Date?*
         * **delegatees**: *String?*
+        * **notes**: *String?*
+        * **project**: *String?*
